@@ -1,202 +1,180 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My RepX Testing App</title>
-
-  <style>
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f4f6fa;
-      color: #202124;
-    }
-
-    header {
-      background: #25233d;
-      color: white;
-      padding: 22px 8%;
-    }
-
-    header h1 {
-      margin: 0;
-      font-size: 24px;
-    }
-
-    main {
-      max-width: 900px;
-      margin: 45px auto;
-      padding: 0 20px;
-    }
-
-    .panel {
-      background: white;
-      padding: 30px;
-      border-radius: 12px;
-      box-shadow: 0 4px 18px rgba(0,0,0,0.06);
-    }
-
-    h2 {
-      margin-top: 0;
-    }
-
-    label {
-      display: block;
-      margin-top: 22px;
-      margin-bottom: 8px;
-      font-weight: bold;
-    }
-
-    input {
-      width: 100%;
-      padding: 13px;
-      border: 1px solid #d4d7df;
-      border-radius: 7px;
-      font-size: 14px;
-    }
-
-    button {
-      margin-top: 24px;
-      padding: 13px 22px;
-      background: #6254d9;
-      border: none;
-      border-radius: 7px;
-      color: white;
-      font-size: 15px;
-      cursor: pointer;
-    }
-
-    button:hover {
-      background: #4c40bd;
-    }
-
-    #status {
-      margin-top: 20px;
-      padding: 12px;
-      background: #f2f1ff;
-      border-radius: 7px;
-      line-height: 1.5;
-    }
-
-    .details {
-      margin-top: 25px;
-      color: #666;
-      font-size: 14px;
-      line-height: 1.8;
-    }
-
-    a {
-      color: #5145c5;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nova - Modern Workspace</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: Arial, sans-serif;
+  color: #202333;
+  background: #f8f9fc;
+}
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 9%;
+  background: white;
+}
+.logo { font-size: 25px; font-weight: bold; color: #6554e8; }
+nav a { text-decoration: none; color: #555; margin-left: 25px; }
+button {
+  background: #6554e8;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  padding: 12px 22px;
+  cursor: pointer;
+}
+.hero {
+  padding: 90px 10%;
+  text-align: center;
+  background: linear-gradient(135deg,#eeedff,#f8f9fc);
+}
+.hero h1 { font-size: 48px; max-width: 700px; margin: 0 auto 20px; }
+.hero p { color: #666; font-size: 18px; margin-bottom: 30px; }
+.container { max-width: 1100px; margin: auto; padding: 65px 25px; }
+.heading { text-align: center; margin-bottom: 35px; }
+.heading p { color: #777; margin-top: 10px; }
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 22px;
+}
+.card {
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  border: 1px solid #eee;
+}
+.card h3 { margin: 15px 0 10px; }
+.card p { color: #777; line-height: 1.6; }
+.icon { font-size: 32px; }
+.about {
+  background: #24243b;
+  color: white;
+  padding: 65px 10%;
+  text-align: center;
+}
+.about p { color: #ccc; max-width: 650px; margin: 18px auto; line-height: 1.7; }
+.testimonial {
+  background: white;
+  padding: 35px;
+  border-radius: 12px;
+  max-width: 700px;
+  margin: auto;
+  text-align: center;
+  line-height: 1.7;
+}
+.pricing {
+  text-align: center;
+  background: white;
+  padding: 40px;
+  border-radius: 12px;
+  max-width: 350px;
+  margin: auto;
+  border: 1px solid #eee;
+}
+.price { font-size: 38px; font-weight: bold; margin: 20px; }
+footer {
+  background: #20243a;
+  color: white;
+  padding: 35px;
+  text-align: center;
+}
+@media(max-width:700px) {
+  .cards { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 34px; }
+  nav { flex-wrap: wrap; gap: 15px; }
+  nav a { margin-left: 8px; }
+}
+</style>
 </head>
-
 <body>
 
-  <header>
-    <h1>My RepX Testing App</h1>
-  </header>
+<nav>
+  <div class="logo">✦ NOVA</div>
+  <div>
+    <a href="#home">Home</a>
+    <a href="#features">Features</a>
+    <a href="#about">About</a>
+    <a href="#pricing">Pricing</a>
+    <button onclick="alert('Welcome to Nova!')">Get Started</button>
+  </div>
+</nav>
 
-  <main>
-    <div class="panel">
-      <h2>RepX Agent Testing</h2>
-      <p>Use this page to launch your RepX staging agent.</p>
+<section class="hero" id="home">
+  <h1>Work smarter. Create something amazing.</h1>
+  <p>A simple workspace designed to help teams collaborate, create and grow.</p>
+  <button onclick="alert('Getting started!')">Explore Platform →</button>
+</section>
 
-      <label for="agentId">Agent ID</label>
-      <input
-        id="agentId"
-        type="text"
-        value="fisgrdwh6lad"
-        readonly
-      >
-
-      <label for="stagingUrl">Staging URL</label>
-      <input
-        id="stagingUrl"
-        type="url"
-        value="https://staging.storylane.us/"
-        readonly
-      >
-
-      <label for="baseUrl">RepX Base URL</label>
-      <input
-        id="baseUrl"
-        type="url"
-        value="https://repx-dev.storylane.us/"
-      >
-
-      <button onclick="loadAgent()">Load RepX Agent</button>
-
-      <div id="status">
-        Ready to load your RepX agent.
-      </div>
-
-      <div class="details">
-        <p>
-          Staging site:
-          <a href="https://staging.storylane.us/" target="_blank">
-            Open staging.storylane.us
-          </a>
-        </p>
-        <p>
-          RepX environment:
-          https://repx-dev.storylane.us/
-        </p>
-      </div>
+<section class="container" id="features">
+  <div class="heading">
+    <h2>Everything you need</h2>
+    <p>Powerful tools to make your everyday work easier.</p>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <div class="icon">⚡</div>
+      <h3>Fast Performance</h3>
+      <p>Enjoy a smooth experience with tools designed for speed and productivity.</p>
     </div>
-  </main>
+    <div class="card">
+      <div class="icon">🔒</div>
+      <h3>Secure Workspace</h3>
+      <p>Your projects and data stay protected with modern security features.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🌎</div>
+      <h3>Work Together</h3>
+      <p>Collaborate with your team from anywhere in the world.</p>
+    </div>
+  </div>
+</section>
 
-  <script>
-    const AGENT_ID = "fisgrdwh6lad";
+<section class="about" id="about">
+  <h2>Built for modern teams</h2>
+  <p>Nova brings your projects, conversations and ideas together in one beautiful workspace. Spend less time managing work and more time creating great things.</p>
+  <button onclick="alert('Learn more clicked!')">Learn More</button>
+</section>
 
-    function loadAgent() {
-      const baseUrl = document
-        .getElementById("baseUrl")
-        .value.trim();
+<section class="container">
+  <div class="heading">
+    <h2>What people say</h2>
+    <p>Trusted by teams who love getting things done.</p>
+  </div>
+  <div class="testimonial">
+    <p>"Nova has completely changed how our team works. Everything feels simpler, faster and more organized."</p>
+    <br>
+    <strong>Alex Morgan</strong>
+    <p>Product Manager</p>
+  </div>
+</section>
 
-      const status = document.getElementById("status");
+<section class="container" id="pricing">
+  <div class="heading">
+    <h2>Simple Pricing</h2>
+    <p>Start building better workflows today.</p>
+  </div>
+  <div class="pricing">
+    <h3>Professional</h3>
+    <div class="price">$19<span style="font-size:15px"> / month</span></div>
+    <p>Unlimited projects</p><br>
+    <p>Team collaboration</p><br>
+    <p>Priority support</p><br>
+    <button onclick="alert('Plan selected!')">Choose Plan</button>
+  </div>
+</section>
 
-      try {
-        const parsedUrl = new URL(baseUrl);
-
-        if (parsedUrl.protocol !== "https:") {
-          throw new Error("HTTPS URL required");
-        }
-
-        const params = new URLSearchParams(window.location.search);
-        params.set("base_url", parsedUrl.href);
-
-        // Reload with the selected RepX base URL.
-        window.location.search = params.toString();
-
-      } catch (error) {
-        status.textContent = "Please enter a valid HTTPS base URL.";
-      }
-    }
-
-    // Load the RepX staging embed script.
-    const script = document.createElement("script");
-    script.async = true;
-    script.src = "https://js.storylane.io/js/staging/repx.js";
-    script.setAttribute("data-id", AGENT_ID);
-    document.body.appendChild(script);
-
-    // Show the configured environment.
-    const params = new URLSearchParams(window.location.search);
-    const configuredBaseUrl = params.get("base_url");
-
-    if (configuredBaseUrl) {
-      document.getElementById("baseUrl").value = configuredBaseUrl;
-      document.getElementById("status").textContent =
-        "RepX embed script added. Base URL: " + configuredBaseUrl;
-    }
-  </script>
+<footer>
+  <h2>✦ NOVA</h2>
+  <p style="margin:12px">Making work feel effortless.</p>
+  <p>© 2026 Nova Workspace. All rights reserved.</p>
+</footer>
+<script async src="https://js.storylane.io/js/staging/repx.js" data-id="ayyefeuvsuln"></script>
 
 </body>
 </html>
