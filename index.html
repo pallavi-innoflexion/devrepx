@@ -1,0 +1,202 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My RepX Testing App</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f6fa;
+      color: #202124;
+    }
+
+    header {
+      background: #25233d;
+      color: white;
+      padding: 22px 8%;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 24px;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 45px auto;
+      padding: 0 20px;
+    }
+
+    .panel {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.06);
+    }
+
+    h2 {
+      margin-top: 0;
+    }
+
+    label {
+      display: block;
+      margin-top: 22px;
+      margin-bottom: 8px;
+      font-weight: bold;
+    }
+
+    input {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #d4d7df;
+      border-radius: 7px;
+      font-size: 14px;
+    }
+
+    button {
+      margin-top: 24px;
+      padding: 13px 22px;
+      background: #6254d9;
+      border: none;
+      border-radius: 7px;
+      color: white;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #4c40bd;
+    }
+
+    #status {
+      margin-top: 20px;
+      padding: 12px;
+      background: #f2f1ff;
+      border-radius: 7px;
+      line-height: 1.5;
+    }
+
+    .details {
+      margin-top: 25px;
+      color: #666;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    a {
+      color: #5145c5;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>My RepX Testing App</h1>
+  </header>
+
+  <main>
+    <div class="panel">
+      <h2>RepX Agent Testing</h2>
+      <p>Use this page to launch your RepX staging agent.</p>
+
+      <label for="agentId">Agent ID</label>
+      <input
+        id="agentId"
+        type="text"
+        value="fisgrdwh6lad"
+        readonly
+      >
+
+      <label for="stagingUrl">Staging URL</label>
+      <input
+        id="stagingUrl"
+        type="url"
+        value="https://staging.storylane.us/"
+        readonly
+      >
+
+      <label for="baseUrl">RepX Base URL</label>
+      <input
+        id="baseUrl"
+        type="url"
+        value="https://repx-dev.storylane.us/"
+      >
+
+      <button onclick="loadAgent()">Load RepX Agent</button>
+
+      <div id="status">
+        Ready to load your RepX agent.
+      </div>
+
+      <div class="details">
+        <p>
+          Staging site:
+          <a href="https://staging.storylane.us/" target="_blank">
+            Open staging.storylane.us
+          </a>
+        </p>
+        <p>
+          RepX environment:
+          https://repx-dev.storylane.us/
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const AGENT_ID = "fisgrdwh6lad";
+
+    function loadAgent() {
+      const baseUrl = document
+        .getElementById("baseUrl")
+        .value.trim();
+
+      const status = document.getElementById("status");
+
+      try {
+        const parsedUrl = new URL(baseUrl);
+
+        if (parsedUrl.protocol !== "https:") {
+          throw new Error("HTTPS URL required");
+        }
+
+        const params = new URLSearchParams(window.location.search);
+        params.set("base_url", parsedUrl.href);
+
+        // Reload with the selected RepX base URL.
+        window.location.search = params.toString();
+
+      } catch (error) {
+        status.textContent = "Please enter a valid HTTPS base URL.";
+      }
+    }
+
+    // Load the RepX staging embed script.
+    const script = document.createElement("script");
+    script.async = true;
+    script.src = "https://js.storylane.io/js/staging/repx.js";
+    script.setAttribute("data-id", AGENT_ID);
+    document.body.appendChild(script);
+
+    // Show the configured environment.
+    const params = new URLSearchParams(window.location.search);
+    const configuredBaseUrl = params.get("base_url");
+
+    if (configuredBaseUrl) {
+      document.getElementById("baseUrl").value = configuredBaseUrl;
+      document.getElementById("status").textContent =
+        "RepX embed script added. Base URL: " + configuredBaseUrl;
+    }
+  </script>
+
+</body>
+</html>
